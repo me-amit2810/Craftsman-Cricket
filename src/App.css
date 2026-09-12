@@ -1,0 +1,31 @@
+/* ============================================================
+   CRAFTSMAN CRICKET — App.css
+   ============================================================ */
+
+.animate-on-scroll.visible {
+  opacity:   1   !important;
+  transform: translateY(0) scale(1) !important;
+  filter:    blur(0px) !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline:        2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.toast-notification.success::before {
+  background: var(--color-success);
+}
+.toast-notification.error::before {
+  background: var(--color-error);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+#collection h3 + div + h3 {
+  margin-top: 60px;
+}

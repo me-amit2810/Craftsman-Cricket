@@ -1,0 +1,267 @@
+import React, { useState } from 'react';
+import { Star, ShoppingBag, Check, Eye, Heart } from 'lucide-react';
+
+const BATS_CATALOG = [
+  {
+    id: 'bat-1',
+    title: 'The Sovereign Grade 1+ English Willow',
+    category: 'English Willow',
+    price: 24999,
+    oldPrice: 29999,
+    rating: 5.0,
+    tag: 'Masterpiece',
+    stockText: 'Only 2 Left',
+    description: 'Handcrafted in India from top Grade 1+ English Willow. 12 straight parallel grains, 40mm power edges.',
+    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
+    specs: ['Grade 1+ English Willow', '40mm Edges', 'Semi-Oval Handle', 'Hand-rubbed finish']
+  },
+  {
+    id: 'bat-2',
+    title: 'The Atelier Reserve Edition Bat',
+    category: 'English Willow',
+    price: 19999,
+    oldPrice: 24999,
+    rating: 4.9,
+    tag: 'Best Seller',
+    stockText: 'In Stock',
+    description: 'Custom-pressed Grade 1 English Willow blade made for fast pickup and high stroke power.',
+    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
+    specs: ['Grade 1 English Willow', 'Mid Sweet Spot', '38mm Edges', 'Octopus Grip']
+  },
+  {
+    id: 'bat-3',
+    title: 'Pro-Artisan Grade 2 Willow Bat',
+    category: 'English Willow',
+    price: 14999,
+    rating: 4.8,
+    tag: 'Pro Choice',
+    stockText: 'In Stock',
+    description: 'Grade 2 English Willow cleft with wide sweet spot made for match-winning strokes.',
+    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
+    specs: ['Grade 2 English Willow', 'Low Sweet Spot', '39mm Edges', 'Round Handle']
+  },
+  {
+    id: 'bat-4',
+    title: 'Crown Kashmir Willow Seasoned Bat',
+    category: 'Kashmir Willow',
+    price: 8999,
+    oldPrice: 10999,
+    rating: 4.7,
+    tag: 'Kashmir Premium',
+    stockText: 'In Stock',
+    description: 'Air-dried Kashmir Willow bat with rubber toe guard, perfect for leather ball matches across India.',
+    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
+    specs: ['Kashmir Willow Cleft', 'Singapore Cane Handle', 'Toe Guard Protection', 'Full Spine Profile']
+  }
+];
+
+const WEIGHT_OPTIONS = ['2lb 7oz', '2lb 8oz', '2lb 9oz', '2lb 10oz', '2lb 11oz', '3lb 0oz'];
+const HANDLE_OPTIONS = ['Short Handle (SH)', 'Long Handle (LH)', 'Semi-Oval Handle'];
+
+export default function BatsPage({ onAddToCart, onOpenKnockingModal, onOpenQuickView }) {
+  const [activeTab, setActiveTab] = useState('All');
+  const [selectedWeights, setSelectedWeights] = useState({});
+  const [selectedHandles, setSelectedHandles] = useState({});
+  const [includeKnocking, setIncludeKnocking] = useState({});
+  const [addedItemIds, setAddedItemIds] = useState({});
+  const [wishlist, setWishlist] = useState({});
+
+  const handleAdd = (bat) => {
+    const batWeight = selectedWeights[bat.id] || '2lb 9oz';
+    const batHandle = selectedHandles[bat.id] || 'Short Handle (SH)';
+    const isKnocked = includeKnocking[bat.id] !== false;
+
+    const customizedBat = {
+      ...bat,
+      specs: [
+        ...(bat.specs || []),
+        `Selected Weight: ${batWeight}`,
+        `Handle: ${batHandle}`,
+        `Machine Knocked & Oiled: ${isKnocked ? 'Yes (FREE)' : 'No'}`
+      ]
+    };
+
+    onAddToCart(customizedBat);
+    setAddedItemIds((prev) => ({ ...prev, [bat.id]: true }));
+    setTimeout(() => {
+      setAddedItemIds((prev) => ({ ...prev, [bat.id]: false }));
+    }, 1500);
+  };
+
+  const filteredBats = activeTab === 'All'
+    ? BATS_CATALOG
+    : BATS_CATALOG.filter((b) => b.category === activeTab);
+
+  return (
+    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8" style={{ backgroundColor: '#FDFBF7' }}>
+      
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#E8DFD3] gap-4">
+        <div>
+          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold block mb-1" style={{ color: '#8A5A16' }}>
+            Handmade in India 🇮🇳
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-bold" style={{ color: '#2C1810' }}>
+            CRICKET BATS COLLECTION
+          </h1>
+        </div>
+
+        {/* Filter Tabs */}
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {['All', 'English Willow', 'Kashmir Willow'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-2 rounded-full text-xs uppercase font-bold tracking-wider whitespace-nowrap transition-all cursor-pointer ${
+                activeTab === tab
+                  ? 'gold-bg-gradient text-white shadow-md'
+                  : 'bg-white text-[#5C4A3A] border border-[#E8DFD3] hover:bg-[#F5F0E8]'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Responsive Product Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredBats.map((bat) => (
+          <div key={bat.id} className="bg-white rounded-2xl p-5 border border-[#E8DFD3] glass-panel-hover flex flex-col justify-between group shadow-sm">
+            <div className="space-y-4">
+              <div className="relative h-60 rounded-xl overflow-hidden bg-[#F5F0E8] cursor-pointer" onClick={() => onOpenQuickView && onOpenQuickView(bat)}>
+                <img src={bat.image} alt={bat.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                
+                {bat.tag && (
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-white/90 border border-[#C8963E]/40 text-[#8A5A16] shadow-sm">
+                    {bat.tag}
+                  </span>
+                )}
+
+                {/* Stock Tag */}
+                {bat.stockText && (
+                  <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded text-[9px] font-bold uppercase bg-white/90 text-emerald-700 border border-emerald-300">
+                    {bat.stockText}
+                  </span>
+                )}
+
+                {/* Wishlist Heart */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setWishlist((prev) => ({ ...prev, [bat.id]: !prev[bat.id] }));
+                  }}
+                  className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
+                    wishlist[bat.id] ? 'bg-red-50 text-red-500 border border-red-200' : 'bg-white/80 text-[#5C4A3A] border border-[#E8DFD3]'
+                  }`}
+                  title="Add to Wishlist"
+                >
+                  <Heart className={`w-3.5 h-3.5 ${wishlist[bat.id] ? 'fill-current' : ''}`} />
+                </button>
+
+                {/* Quick View Hover Overlay */}
+                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="px-4 py-2 rounded-xl gold-bg-gradient text-white text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                    <Eye className="w-4 h-4" />
+                    Quick View
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="uppercase font-bold tracking-wider" style={{ color: '#8A5A16' }}>{bat.category}</span>
+                  <div className="flex items-center gap-1 font-bold text-amber-600">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                    <span>{bat.rating}</span>
+                  </div>
+                </div>
+
+                <h3 className="text-lg font-bold mb-1.5 line-clamp-1" style={{ color: '#2C1810' }}>{bat.title}</h3>
+                <p className="text-xs font-normal mb-3 leading-relaxed line-clamp-2" style={{ color: '#5C4A3A' }}>{bat.description}</p>
+              </div>
+
+              {/* Bat Options Controls */}
+              <div className="space-y-2.5 p-3 rounded-xl bg-[#F5F0E8] border border-[#E8DFD3] text-xs">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[10px] uppercase font-semibold block mb-1" style={{ color: '#5C4A3A' }}>Target Weight</label>
+                    <select
+                      value={selectedWeights[bat.id] || '2lb 9oz'}
+                      onChange={(e) => setSelectedWeights((prev) => ({ ...prev, [bat.id]: e.target.value }))}
+                      className="w-full bg-white text-[#2C1810] border border-[#E8DFD3] rounded-lg px-2 py-1.5 text-xs focus:border-[#C8963E] focus:outline-none"
+                    >
+                      {WEIGHT_OPTIONS.map((w) => (
+                        <option key={w} value={w}>{w}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[10px] uppercase font-semibold block mb-1" style={{ color: '#5C4A3A' }}>Handle Cut</label>
+                    <select
+                      value={selectedHandles[bat.id] || 'Short Handle (SH)'}
+                      onChange={(e) => setSelectedHandles((prev) => ({ ...prev, [bat.id]: e.target.value }))}
+                      className="w-full bg-white text-[#2C1810] border border-[#E8DFD3] rounded-lg px-2 py-1.5 text-xs focus:border-[#C8963E] focus:outline-none"
+                    >
+                      {HANDLE_OPTIONS.map((h) => (
+                        <option key={h} value={h}>{h}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-[#E8DFD3]">
+                  <label className="flex items-center gap-2 cursor-pointer text-[11px]" style={{ color: '#5C4A3A' }}>
+                    <input
+                      type="checkbox"
+                      checked={includeKnocking[bat.id] !== false}
+                      onChange={(e) => setIncludeKnocking((prev) => ({ ...prev, [bat.id]: e.target.checked }))}
+                      className="rounded border-[#E8DFD3] text-[#8A5A16] focus:ring-0"
+                    />
+                    <span>Free Machine Knocking</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={onOpenKnockingModal}
+                    className="text-[10px] underline font-semibold"
+                    style={{ color: '#8A5A16' }}
+                  >
+                    Info
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Price & Action */}
+            <div className="pt-4 border-t border-[#E8DFD3] flex items-center justify-between mt-4">
+              <span className="text-xl font-bold" style={{ color: '#8A5A16' }}>₹{bat.price.toLocaleString('en-IN')}</span>
+              <button
+                onClick={() => handleAdd(bat)}
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+                  addedItemIds[bat.id]
+                    ? 'bg-emerald-600 text-white'
+                    : 'gold-bg-gradient text-white hover:brightness-110 shadow-md'
+                }`}
+              >
+                {addedItemIds[bat.id] ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>Added</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Add to Cart</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
