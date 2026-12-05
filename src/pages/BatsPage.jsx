@@ -1,64 +1,11 @@
 import React, { useState } from 'react';
-import { Star, ShoppingBag, Check, Eye, Heart } from 'lucide-react';
-
-const BATS_CATALOG = [
-  {
-    id: 'bat-1',
-    title: 'The Sovereign Grade 1+ English Willow',
-    category: 'English Willow',
-    price: 24999,
-    oldPrice: 29999,
-    rating: 5.0,
-    tag: 'Masterpiece',
-    stockText: 'Only 2 Left',
-    description: 'Handcrafted in India from top Grade 1+ English Willow. 12 straight parallel grains, 40mm power edges.',
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 1+ English Willow', '40mm Edges', 'Semi-Oval Handle', 'Hand-rubbed finish']
-  },
-  {
-    id: 'bat-2',
-    title: 'The Atelier Reserve Edition Bat',
-    category: 'English Willow',
-    price: 19999,
-    oldPrice: 24999,
-    rating: 4.9,
-    tag: 'Best Seller',
-    stockText: 'In Stock',
-    description: 'Custom-pressed Grade 1 English Willow blade made for fast pickup and high stroke power.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 1 English Willow', 'Mid Sweet Spot', '38mm Edges', 'Octopus Grip']
-  },
-  {
-    id: 'bat-3',
-    title: 'Pro-Artisan Grade 2 Willow Bat',
-    category: 'English Willow',
-    price: 14999,
-    rating: 4.8,
-    tag: 'Pro Choice',
-    stockText: 'In Stock',
-    description: 'Grade 2 English Willow cleft with wide sweet spot made for match-winning strokes.',
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 2 English Willow', 'Low Sweet Spot', '39mm Edges', 'Round Handle']
-  },
-  {
-    id: 'bat-4',
-    title: 'Crown Kashmir Willow Seasoned Bat',
-    category: 'Kashmir Willow',
-    price: 8999,
-    oldPrice: 10999,
-    rating: 4.7,
-    tag: 'Kashmir Premium',
-    stockText: 'In Stock',
-    description: 'Air-dried Kashmir Willow bat with rubber toe guard, perfect for leather ball matches across India.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
-    specs: ['Kashmir Willow Cleft', 'Singapore Cane Handle', 'Toe Guard Protection', 'Full Spine Profile']
-  }
-];
+import { Star, ShoppingBag, Check, Eye, Heart, Sparkles, ShieldCheck } from 'lucide-react';
+import { BATS_CATALOG, JS_WRIGHT_ENGLISH_WILLOW_PRICES, KASHMIR_WILLOW_PRICES } from '../data/batsCatalog';
 
 const WEIGHT_OPTIONS = ['2lb 7oz', '2lb 8oz', '2lb 9oz', '2lb 10oz', '2lb 11oz', '3lb 0oz'];
 const HANDLE_OPTIONS = ['Short Handle (SH)', 'Long Handle (LH)', 'Semi-Oval Handle'];
 
-export default function BatsPage({ onAddToCart, onOpenKnockingModal, onOpenQuickView }) {
+export default function BatsPage({ onAddToCart, onOpenKnockingModal, onOpenQuickView, onOpenManufacturerModal }) {
   const [activeTab, setActiveTab] = useState('All');
   const [selectedWeights, setSelectedWeights] = useState({});
   const [selectedHandles, setSelectedHandles] = useState({});
@@ -97,13 +44,22 @@ export default function BatsPage({ onAddToCart, onOpenKnockingModal, onOpenQuick
       
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#E8DFD3] gap-4">
-        <div>
-          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold block mb-1" style={{ color: '#8A5A16' }}>
-            Handmade in India 🇮🇳
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-bold" style={{ color: '#2C1810' }}>
-            CRICKET BATS COLLECTION
-          </h1>
+        <div className="flex items-center gap-3">
+          <div>
+            <span className="text-[11px] uppercase tracking-[0.2em] font-semibold block mb-1" style={{ color: '#8A5A16' }}>
+              Handmade in India 🇮🇳
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-bold" style={{ color: '#2C1810' }}>
+              CRICKET BATS COLLECTION
+            </h1>
+          </div>
+
+          <button
+            onClick={() => onOpenManufacturerModal && onOpenManufacturerModal('bat')}
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2.5 rounded-xl gold-bg-gradient text-white font-bold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all cursor-pointer gold-glow"
+          >
+            <span>Design Custom Bat</span>
+          </button>
         </div>
 
         {/* Filter Tabs */}
@@ -121,6 +77,57 @@ export default function BatsPage({ onAddToCart, onOpenKnockingModal, onOpenQuick
               {tab}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* Official Craftsman Price List Banner */}
+      <div className="bg-amber-50/70 border border-[#C8963E]/30 rounded-2xl p-6 shadow-sm">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2 text-[#8A5A16]">
+            <Sparkles className="w-4 h-4" />
+            <h3 className="font-serif-luxury text-sm font-bold uppercase tracking-wider">Official Craftsman Cricket Price Catalog</h3>
+          </div>
+          <span className="text-[10px] uppercase font-bold tracking-widest text-[#8A5A16] bg-[#C8963E]/15 px-3 py-1 rounded-full border border-[#C8963E]/30">
+            J S Wright Willow & Kashmir Willow
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          
+          {/* J S Wright English Willow Price Table */}
+          <div className="bg-white rounded-xl p-4 border border-[#E8DFD3] space-y-2">
+            <h4 className="font-bold uppercase tracking-wider text-[#2C1810] border-b border-[#E8DFD3] pb-2 flex items-center justify-between">
+              <span>J S Wright English Willow</span>
+              <span className="text-[10px] text-[#8A5A16] font-normal">Prices in ₹ INR</span>
+            </h4>
+            {JS_WRIGHT_ENGLISH_WILLOW_PRICES.map((item) => (
+              <div key={item.edition} className="flex items-center justify-between py-1.5 border-b border-gray-100 last:border-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-[#2C1810]">{item.edition}</span>
+                  <span className="text-[9px] px-2 py-0.5 rounded bg-[#F5F0E8] text-[#8A5A16] font-medium">{item.grains}</span>
+                </div>
+                <span className="font-bold text-[#8A5A16] font-mono text-sm">₹{item.price.toLocaleString('en-IN')}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Kashmir Willow Price Table */}
+          <div className="bg-white rounded-xl p-4 border border-[#E8DFD3] space-y-2">
+            <h4 className="font-bold uppercase tracking-wider text-[#2C1810] border-b border-[#E8DFD3] pb-2 flex items-center justify-between">
+              <span>Kashmir Willow Price List</span>
+              <span className="text-[10px] text-[#8A5A16] font-normal">Prices in ₹ INR</span>
+            </h4>
+            {KASHMIR_WILLOW_PRICES.map((item) => (
+              <div key={item.edition} className="flex items-center justify-between py-1.5 border-b border-gray-100 last:border-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-[#2C1810]">{item.edition}</span>
+                  <span className="text-[9px] px-2 py-0.5 rounded bg-[#F5F0E8] text-[#8A5A16] font-medium">{item.grains}</span>
+                </div>
+                <span className="font-bold text-[#8A5A16] font-mono text-sm">₹{item.price.toLocaleString('en-IN')}</span>
+              </div>
+            ))}
+          </div>
+
         </div>
       </div>
 

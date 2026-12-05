@@ -10,7 +10,7 @@ const InstagramIcon = ({ className = "w-4 h-4" }) => (
   </svg>
 );
 
-export default function Footer({ onShowToast, onNavigate }) {
+export default function Footer({ onShowToast, onNavigate, onOpenManufacturerModal }) {
   const [email, setEmail] = useState('');
 
   const handleSubscribe = (e) => {
@@ -24,11 +24,11 @@ export default function Footer({ onShowToast, onNavigate }) {
   return (
     <footer className="pt-16 pb-12 px-4 sm:px-6 lg:px-8 font-outfit" style={{ backgroundColor: '#2C1810', color: '#C4B5A5', borderTop: '2px solid #C8963E' }}>
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
-        
+
         {/* Brand Col (5 Cols) */}
         <div className="md:col-span-5 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center p-0.5" style={{ border: '1px solid rgba(200,150,62,0.4)', backgroundColor: 'rgba(255,255,255,0.08)' }}>
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center p-0.5">
               <img src={logo} alt="Craftsman Logo" className="w-full h-full object-contain" />
             </div>
             <div className="flex flex-col">
@@ -57,7 +57,7 @@ export default function Footer({ onShowToast, onNavigate }) {
               <InstagramIcon className="w-4 h-4" style={{ color: '#E8C97A' }} />
               <span>@craftsmancricket</span>
             </a>
-            
+
             <a
               href="mailto:craftsmancricket@gmail.com"
               className="flex items-center gap-2 transition-colors hover:text-[#E8C97A]"
@@ -95,7 +95,7 @@ export default function Footer({ onShowToast, onNavigate }) {
             <li><button onClick={() => onNavigate('home')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Home</button></li>
             <li><button onClick={() => onNavigate('bats')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Cricket Bats Collection</button></li>
             <li><button onClick={() => onNavigate('jerseys')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Custom Cricket Jerseys</button></li>
-            <li><button onClick={() => onNavigate('atelier')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Atelier Bat Studio</button></li>
+            <li><button onClick={() => onOpenManufacturerModal && onOpenManufacturerModal('bat')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer flex items-center gap-1" style={{ color: '#E8C97A' }}>Custom Orders with Manufacturer</button></li>
             <li><button onClick={() => onNavigate('quiz')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Sizing & Fitting Guide</button></li>
             <li><button onClick={() => onNavigate('about')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>About Craftsman</button></li>
             <li><button onClick={() => onNavigate('contact')} className="hover:text-[#E8C97A] transition-colors border-none bg-transparent cursor-pointer" style={{ color: '#D5C7B8' }}>Contact Atelier</button></li>

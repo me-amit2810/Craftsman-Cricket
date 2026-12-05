@@ -4,93 +4,7 @@ import Heritage from '../sections/Heritage';
 import Testimonials from '../sections/Testimonials';
 import Contact from '../sections/Contact';
 import { Hammer, Shirt, ArrowRight, ShieldCheck, Star, Truck, RefreshCw, Award, Eye, Heart, Sparkles, ShoppingBag, Check } from 'lucide-react';
-
-const LANDING_BATS_CATALOG = [
-  {
-    id: 'prod-1',
-    title: 'The Sovereign Grade 1+ English Willow',
-    category: 'English Willow',
-    price: 24999,
-    oldPrice: 29999,
-    rating: 5.0,
-    reviewsCount: 42,
-    tag: 'Masterpiece',
-    stockText: 'Only 2 Left',
-    description: 'Handcrafted in India from top Grade 1+ English Willow. 12 straight parallel grains, 40mm power edges for big hits.',
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 1+ English Willow', '40mm Edges', 'Semi-Oval Handle', 'Hand-rubbed finish']
-  },
-  {
-    id: 'prod-2',
-    title: 'The Atelier Reserve Edition Bat',
-    category: 'English Willow',
-    price: 19999,
-    oldPrice: 24999,
-    rating: 4.9,
-    reviewsCount: 38,
-    tag: 'Best Seller',
-    stockText: 'In Stock',
-    description: 'Custom-pressed Grade 1 English Willow blade for easy pickup and fast shot execution.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 1 English Willow', 'Mid Sweet Spot', '38mm Edges', 'Octopus Grip']
-  },
-  {
-    id: 'prod-3',
-    title: 'Monarch Players Reserve Cleft (1/50)',
-    category: 'Limited Edition',
-    price: 29999,
-    oldPrice: 34999,
-    rating: 5.0,
-    reviewsCount: 19,
-    tag: 'Limited Edition',
-    stockText: 'Only 1 Left',
-    description: 'Hand-numbered collector blade with 14+ straight grains and laser-engraved details.',
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 1+ Limited Cleft', '14+ Grains', 'Laser Engraved', 'Collector Vault Case']
-  },
-  {
-    id: 'prod-4',
-    title: 'Pro-Artisan Grade 2 Willow Bat',
-    category: 'English Willow',
-    price: 14999,
-    oldPrice: 17999,
-    rating: 4.8,
-    reviewsCount: 54,
-    tag: 'Pro Choice',
-    stockText: 'In Stock',
-    description: 'Grade 2 English Willow cleft with wide sweet spot made for match-winning strokes.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
-    specs: ['Grade 2 English Willow', 'Low Sweet Spot', '39mm Edges', 'Round Handle']
-  },
-  {
-    id: 'prod-5',
-    title: 'Vanguard Power T20 Special Bat',
-    category: 'English Willow',
-    price: 16999,
-    oldPrice: 19999,
-    rating: 4.9,
-    reviewsCount: 27,
-    tag: 'T20 Monster',
-    stockText: 'In Stock',
-    description: 'Low sweet spot power profile built for boundary hitting on bouncy & matting pitches.',
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800',
-    specs: ['Low Sweet Spot', 'Massive Toe Swell', '41mm Edges', 'Singapore Cane Handle']
-  },
-  {
-    id: 'prod-6',
-    title: 'Crown Kashmir Willow Seasoned Bat',
-    category: 'Kashmir Willow',
-    price: 8999,
-    oldPrice: 10999,
-    rating: 4.7,
-    reviewsCount: 88,
-    tag: 'Kashmir Premium',
-    stockText: 'In Stock',
-    description: 'Air-dried Kashmir Willow bat with rubber toe guard, perfect for leather ball club matches.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
-    specs: ['Kashmir Willow Cleft', 'Singapore Cane Handle', 'Toe Guard Protection', 'Full Spine Profile']
-  }
-];
+import { BATS_CATALOG } from '../data/batsCatalog';
 
 export default function HomePage({ onNavigate, onAddToCart, onOpenKnockingModal, onOpenQuickView, onShowToast }) {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -110,16 +24,16 @@ export default function HomePage({ onNavigate, onAddToCart, onOpenKnockingModal,
   };
 
   const filteredBats = activeFilter === 'All'
-    ? LANDING_BATS_CATALOG
-    : LANDING_BATS_CATALOG.filter((b) => b.category === activeFilter);
+    ? BATS_CATALOG
+    : BATS_CATALOG.filter((b) => b.category === activeFilter);
 
   return (
     <div className="space-y-16">
 
       {/* Main Hero */}
       <Hero
-        onOpenAtelier={() => onNavigate('atelier')}
         onOpenCollection={() => onNavigate('bats')}
+        onOpenJerseys={() => onNavigate('jerseys')}
         onOpenKnockingModal={onOpenKnockingModal}
       />
 
@@ -130,8 +44,8 @@ export default function HomePage({ onNavigate, onAddToCart, onOpenKnockingModal,
             <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'rgba(200,150,62,0.08)', color: '#8A5A16', border: '1px solid rgba(200,150,62,0.25)' }}>
               <Truck className="w-5 h-5" />
             </div>
-            <h4 className="text-xs uppercase font-bold tracking-wider" style={{ color: '#2C1810' }}>Free Fast Shipping</h4>
-            <p className="text-[11px]" style={{ color: '#9B8B7A' }}>Across India on orders above ₹1,999</p>
+            <h4 className="text-xs uppercase font-bold tracking-wider" style={{ color: '#2C1810' }}>Free Worldwide Shipping 🌍</h4>
+            <p className="text-[11px]" style={{ color: '#9B8B7A' }}>Across India & globally on orders above ₹1,999</p>
           </div>
 
           <div className="flex flex-col items-center gap-2 p-2">

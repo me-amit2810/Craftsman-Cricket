@@ -3,14 +3,13 @@ import { ShoppingBag, Menu, X, Compass, ChevronRight, Search, Sparkles, Heart, S
 import logo from '../assets/logo.png';
 
 
-export default function Navbar({ cartCount, onOpenCart, currentPage, onNavigate, onOpenSearch, wishlistCount = 0 }) {
+export default function Navbar({ cartCount, onOpenCart, currentPage, onNavigate, onOpenSearch, onOpenManufacturerModal, wishlistCount = 0 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
     { id: 'home', name: 'Home' },
     { id: 'bats', name: 'Bats' },
     { id: 'jerseys', name: 'Jerseys' },
-    { id: 'atelier', name: 'Atelier', highlight: true },
     { id: 'quiz', name: 'Sizing' },
     { id: 'about', name: 'About' },
     { id: 'contact', name: 'Contact' },
@@ -24,7 +23,7 @@ export default function Navbar({ cartCount, onOpenCart, currentPage, onNavigate,
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-6 overflow-hidden">
           <span className="flex items-center gap-1.5 font-semibold" style={{ color: '#8A5A16' }}>
             <Truck className="w-3.5 h-3.5" />
-            Free Fast Shipping Across India on Orders Above ₹1,999
+            Free Fast Worldwide Shipping on Orders Above ₹1,999 🌍
           </span>
           <span className="hidden md:inline-block" style={{ color: '#D4C5B0' }}>•</span>
           <span className="hidden md:flex items-center gap-1.5" style={{ color: '#5C4A3A' }}>
@@ -110,6 +109,15 @@ export default function Navbar({ cartCount, onOpenCart, currentPage, onNavigate,
           >
             <Compass className="w-4 h-4" />
             <span>Size Guide</span>
+          </button>
+
+          {/* Custom Design Manufacturer Direct CTA */}
+          <button
+            onClick={() => onOpenManufacturerModal && onOpenManufacturerModal('bat')}
+            className="hidden lg:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-xl gold-bg-gradient text-white shadow-sm hover:brightness-110 transition-all cursor-pointer whitespace-nowrap gold-glow"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Custom Orders</span>
           </button>
 
           {/* Cart Icon Button */}

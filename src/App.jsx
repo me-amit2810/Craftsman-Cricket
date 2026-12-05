@@ -6,12 +6,12 @@ import CheckoutModal from './components/CheckoutModal';
 import KnockingServiceModal from './components/KnockingServiceModal';
 import QuickViewModal from './components/QuickViewModal';
 import SearchModal from './components/SearchModal';
+import ManufacturerConnectModal from './components/ManufacturerConnectModal';
 
 // Pages
 import HomePage from './pages/HomePage';
 import BatsPage from './pages/BatsPage';
 import JerseysPage from './pages/JerseysPage';
-import AtelierPage from './pages/AtelierPage';
 import FittingQuizPage from './pages/FittingQuizPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -32,8 +32,15 @@ export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isKnockingModalOpen, setIsKnockingModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isManufacturerModalOpen, setIsManufacturerModalOpen] = useState(false);
+  const [manufacturerType, setManufacturerType] = useState('bat');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
+
+  const handleOpenManufacturerModal = (type = 'bat') => {
+    setManufacturerType(type);
+    setIsManufacturerModalOpen(true);
+  };
 
   // Load cart from localStorage
   useEffect(() => {
@@ -111,6 +118,7 @@ export default function App() {
             onAddToCart={handleAddToCart}
             onOpenKnockingModal={() => setIsKnockingModalOpen(true)}
             onOpenQuickView={(product) => setQuickViewProduct(product)}
+            onOpenManufacturerModal={handleOpenManufacturerModal}
           />
         );
       case 'jerseys':
@@ -119,17 +127,11 @@ export default function App() {
             onAddToCart={handleAddToCart}
             onNavigate={handleNavigate}
             onOpenQuickView={(product) => setQuickViewProduct(product)}
-          />
-        );
-      case 'atelier':
-        return (
-          <AtelierPage
-            onAddToCart={handleAddToCart}
-            onShowToast={showToast}
+            onOpenManufacturerModal={handleOpenManufacturerModal}
           />
         );
       case 'quiz':
-        return <FittingQuizPage onNavigate={handleNavigate} />;
+        return <FittingQuizPage onNavigate={handleNavigate} onOpenManufacturerModal={handleOpenManufacturerModal} />;
       case 'about':
         return <AboutPage />;
       case 'contact':
@@ -143,6 +145,7 @@ export default function App() {
             onOpenKnockingModal={() => setIsKnockingModalOpen(true)}
             onOpenQuickView={(product) => setQuickViewProduct(product)}
             onShowToast={showToast}
+            onOpenManufacturerModal={handleOpenManufacturerModal}
           />
         );
     }
@@ -168,6 +171,7 @@ export default function App() {
         currentPage={currentPage}
         onNavigate={handleNavigate}
         onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenManufacturerModal={handleOpenManufacturerModal}
       />
 
       {/* Main Page View */}
@@ -176,7 +180,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer onShowToast={showToast} onNavigate={handleNavigate} />
+      <Footer onShowToast={showToast} onNavigate={handleNavigate} onOpenManufacturerModal={handleOpenManufacturerModal} />
 
       {/* Premium Floating WhatsApp Widget */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center group">
@@ -239,6 +243,14 @@ export default function App() {
         onClose={() => setIsCheckoutOpen(false)}
         cartItems={cartItems}
         onClearCart={handleClearCart}
+        onShowToast={showToast}
+      />
+
+      {/* Direct Manufacturer Connect Modal for Custom Designs */}
+      <ManufacturerConnectModal
+        isOpen={isManufacturerModalOpen}
+        onClose={() => setIsManufacturerModalOpen(false)}
+        initialType={manufacturerType}
         onShowToast={showToast}
       />
 

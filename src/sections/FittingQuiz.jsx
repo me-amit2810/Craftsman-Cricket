@@ -176,12 +176,12 @@ export default function FittingQuiz({ onOpenAtelier }) {
                 </button>
 
                 <a
-                  href="#atelier"
+                  href="#contact"
                   onClick={onOpenAtelier}
                   className="w-full sm:w-auto px-8 py-3.5 rounded-xl gold-bg-gradient text-white font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer gold-glow"
                 >
                   <Sparkles className="w-4 h-4" />
-                  Apply Specs in Atelier Studio
+                  Order Custom Specs via Direct Mail
                 </a>
               </div>
 

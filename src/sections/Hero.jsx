@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, ArrowRight, Hammer, Shirt, Star } from 'lucide-react';
 import logo from '../assets/logo.png';
+import batHeroReal from '../assets/hero.png';
 
 // Gold dust particle configuration (softer for light bg)
 const PARTICLES = [
@@ -14,7 +15,7 @@ const PARTICLES = [
   { top: '55%', left: '25%', size: 2.5,delay:'0.3s', dur: '5s',  opacity: 0.3 },
 ];
 
-export default function Hero({ onOpenAtelier, onOpenCollection }) {
+export default function Hero({ onOpenManufacturerModal, onOpenCollection, onOpenJerseys }) {
   return (
     <section className="relative min-h-[88vh] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FDFBF7 0%, #F5F0E8 100%)' }}>
 
@@ -88,27 +89,26 @@ export default function Hero({ onOpenAtelier, onOpenCollection }) {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <a
-              href="#atelier"
-              onClick={onOpenAtelier}
+            <button
+              onClick={onOpenCollection}
               className="px-6 py-3.5 rounded-xl gold-bg-gradient text-white font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg flex items-center justify-center gap-2.5 cursor-pointer group gold-glow"
             >
               <Hammer className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-              <span>Make Custom Bat</span>
+              <span>Shop Bats</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </button>
 
-            <a
-              href="#atelier"
-              onClick={onOpenAtelier}
+            <button
+              onClick={onOpenJerseys}
               className="px-6 py-3.5 rounded-xl border transition-all text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2.5 cursor-pointer group"
               style={{ borderColor: '#C8963E', color: '#8A5A16', backgroundColor: 'transparent' }}
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(200,150,62,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
             >
               <Shirt className="w-4 h-4" style={{ color: '#8A5A16' }} />
-              <span>Design Team Jersey</span>
-            </a>
+              <span>Shop Jerseys</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
 
           {/* Trust Metric Stats */}
@@ -151,31 +151,31 @@ export default function Hero({ onOpenAtelier, onOpenCollection }) {
 
             <div className="relative h-72 sm:h-80 rounded-xl overflow-hidden" style={{ backgroundColor: '#F5F0E8' }}>
               <img
-                src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800"
-                alt="Grade 1+ English Willow Bat"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src={batHeroReal}
+                alt="Craftsman Ultimate Edition J S Wright English Willow Bat"
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent" />
 
               {/* Top badge */}
               <span className="absolute top-3 left-3 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(200,150,62,0.4)', color: '#8A5A16' }}>
-                Grade 1+ Sovereign Edition
+                J S Wright English Willow · Ultimate Edition
               </span>
 
               {/* Limited tag */}
-              <span className="absolute top-3 right-3 bg-red-600 text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-                Only 2 Left
+              <span className="absolute top-3 right-3 bg-[#8A5A16] text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                Masterpiece Cleft
               </span>
 
               {/* Bottom info row */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] uppercase tracking-widest block font-semibold" style={{ color: '#9B8B7A' }}>Grain Profile</span>
-                  <span className="text-xs sm:text-sm font-bold" style={{ color: '#2C1810' }}>12 Straight Grains · 40mm Edges</span>
+                  <span className="text-[10px] uppercase tracking-widest block font-semibold" style={{ color: '#9B8B7A' }}>J S Wright Grade 1+ Cleft</span>
+                  {/* <span className="text-xs sm:text-sm font-bold" style={{ color: '#2C1810' }}>12-16 Straight Grains · 42mm Edges</span> */}
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] line-through block font-semibold" style={{ color: '#9B8B7A' }}>₹29,999</span>
-                  <span className="text-xl font-bold" style={{ color: '#8A5A16' }}>₹24,999</span>
+                  {/* <span className="text-[10px] line-through block font-semibold" style={{ color: '#9B8B7A' }}>₹45,000</span> */}
+                  {/* <span className="text-xl font-bold" style={{ color: '#8A5A16' }}>₹38,800</span> */}
                 </div>
               </div>
             </div>
@@ -193,17 +193,17 @@ export default function Hero({ onOpenAtelier, onOpenCollection }) {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <button
-                onClick={onOpenAtelier}
+                onClick={onOpenCollection}
                 className="text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-lg gold-bg-gradient text-white hover:brightness-110 transition-all cursor-pointer"
               >
-                Customize Bat →
+                Browse Collection →
               </button>
             </div>
           </div>
 
           {/* Feature pills below card */}
           <div className="flex flex-wrap gap-2 mt-4">
-            {['Handmade in India 🇮🇳', 'Free Oiling & Knocking', 'Free Shipping Across India', '30-Day Guarantee'].map((feat) => (
+            {['Handmade in India 🇮🇳', 'Free Oiling & Knocking', 'Free Worldwide Shipping 🌍', '30-Day Guarantee'].map((feat) => (
               <span key={feat} className="text-[10px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(200,150,62,0.08)', border: '1px solid rgba(200,150,62,0.2)', color: '#8A5A16' }}>
                 ✦ {feat}
               </span>

@@ -57,7 +57,7 @@ export default function CartDrawer({
               <span className="flex items-center gap-1.5" style={{ color: '#5C4A3A' }}>
                 <Truck className="w-4 h-4 text-[#8A5A16]" />
                 {subtotal >= freeShippingThreshold ? (
-                  <span className="text-emerald-700 font-semibold">You qualify for FREE Express Shipping in India! 🇮🇳</span>
+                  <span className="text-emerald-700 font-semibold">You qualify for FREE Express Worldwide Shipping! 🌍</span>
                 ) : (
                   <span>Add <strong className="text-[#8A5A16]">₹{(freeShippingThreshold - subtotal).toLocaleString('en-IN')}</strong> for Free Shipping</span>
                 )}

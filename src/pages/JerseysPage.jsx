@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Star, ShoppingBag, Check, Shirt, Eye, Heart } from 'lucide-react';
+import jersey1 from '../assets/jersey1.png';
+import jersey2 from '../assets/jersey2.png';
+import jersey3 from '../assets/jersey3.png';
 
 const JERSEYS_CATALOG = [
   {
@@ -12,7 +15,7 @@ const JERSEYS_CATALOG = [
     tag: 'Stitched in India 🇮🇳',
     stockText: 'In Stock',
     description: 'Breathable dry-fit match jersey made for long days on the field. Add your name and squad number.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
+    image: jersey1,
     specs: ['Air-Mesh DryFit Fabric', 'Anti-Odor & Sweat Wicking', 'Custom Name & Number', 'Choice of Collar Cuts']
   },
   {
@@ -25,7 +28,7 @@ const JERSEYS_CATALOG = [
     tag: 'Classic Edition 🇮🇳',
     stockText: 'In Stock',
     description: 'Classic heritage retro striped match kit woven with premium moisture-wicking soft fabric.',
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&q=80&w=800',
+    image: jersey2,
     specs: ['Retro Stripe Trim', 'Soft Hydro-Lite Fabric', 'Custom Name Print', 'Comfortable V-Neck Collar']
   },
   {
@@ -38,14 +41,14 @@ const JERSEYS_CATALOG = [
     tag: 'Full Team Pack (11 Shirts)',
     stockText: 'Special Order',
     description: 'Full team pack of 11 custom match jerseys with individual player names, numbers, and team logo.',
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800',
+    image: jersey3,
     specs: ['11 Full Team Jerseys', 'Free Team Logo Printing', 'Individual Player Sizes', 'Sponsor Logo Placement']
   }
 ];
 
 const JERSEY_SIZES = ['S (38")', 'M (40")', 'L (42")', 'XL (44")', 'XXL (46")', '3XL (48")'];
 
-export default function JerseysPage({ onAddToCart, onNavigate, onOpenQuickView }) {
+export default function JerseysPage({ onAddToCart, onNavigate, onOpenQuickView, onOpenManufacturerModal }) {
   const [selectedSizes, setSelectedSizes] = useState({});
   const [addedItemIds, setAddedItemIds] = useState({});
   const [wishlist, setWishlist] = useState({});
@@ -86,11 +89,11 @@ export default function JerseysPage({ onAddToCart, onNavigate, onOpenQuickView }
         </div>
 
         <button
-          onClick={() => onNavigate('atelier')}
+          onClick={() => onOpenManufacturerModal && onOpenManufacturerModal('jersey')}
           className="px-6 py-3 rounded-xl gold-bg-gradient text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md gold-glow"
         >
           <Shirt className="w-4 h-4" />
-          <span>Design Custom Jersey</span>
+          <span>Connect with Manufacturer for Custom Jerseys</span>
         </button>
       </div>
 
@@ -100,7 +103,7 @@ export default function JerseysPage({ onAddToCart, onNavigate, onOpenQuickView }
           <div key={j.id} className="bg-white rounded-2xl p-6 border border-[#E8DFD3] glass-panel-hover flex flex-col justify-between group shadow-sm">
             <div className="space-y-4">
               <div className="relative h-64 rounded-xl overflow-hidden bg-[#F5F0E8] cursor-pointer" onClick={() => onOpenQuickView && onOpenQuickView(j)}>
-                <img src={j.image} alt={j.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src={j.image} alt={j.title} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 rounded-xl" />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-white/90 border border-[#C8963E]/40 text-[#8A5A16] shadow-sm">
                   {j.tag}
                 </span>

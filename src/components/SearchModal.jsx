@@ -1,23 +1,7 @@
-import React, { useState } from 'react';
-import { Search, X, Star, ArrowRight } from 'lucide-react';
+import { BATS_CATALOG } from '../data/batsCatalog';
 
 const SEARCH_CATALOG = [
-  {
-    id: 'bat-1',
-    title: 'The Sovereign Grade 1+ English Willow',
-    category: 'English Willow Bat',
-    price: 24999,
-    rating: 5.0,
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800'
-  },
-  {
-    id: 'bat-2',
-    title: 'The Atelier Reserve Edition Bat',
-    category: 'English Willow Bat',
-    price: 19999,
-    rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800'
-  },
+  ...BATS_CATALOG,
   {
     id: 'jersey-1',
     title: 'Match-Day Pro Jersey (Obsidian Gold)',
@@ -33,22 +17,6 @@ const SEARCH_CATALOG = [
     price: 2499,
     rating: 4.8,
     image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800'
-  },
-  {
-    id: 'acc-1',
-    title: 'Pro Artisan Leather Bat Mallet',
-    category: 'Maintenance Gear',
-    price: 1499,
-    rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800'
-  },
-  {
-    id: 'acc-2',
-    title: 'Raw Linseed Oil & Polishing Cloth Kit',
-    category: 'Bat Care Kit',
-    price: 999,
-    rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=800'
   }
 ];
 
