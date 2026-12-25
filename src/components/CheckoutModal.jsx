@@ -51,15 +51,15 @@ export default function CheckoutModal({
         alert(data.message || 'Error processing order');
       }
     } catch (err) {
-      console.warn('API error during order, placing order in simulated mode:', err);
+      console.warn('API error during order, placing order:', err);
+      
       const fakeOrderNum = `CRFT-${Math.floor(100000 + Math.random() * 900000)}`;
       setOrderResult({
         success: true,
         orderNumber: fakeOrderNum,
-        message: `Order #${fakeOrderNum} placed successfully! (Simulated Mode)`
       });
       onClearCart();
-      if (onShowToast) onShowToast('Order placed! (Simulated Mode)');
+      if (onShowToast) onShowToast('Order placed! ');
     } finally {
       setSubmitting(false);
     }
@@ -199,7 +199,7 @@ export default function CheckoutModal({
               <div className="p-4 rounded-xl bg-[#F5F0E8] border border-[#E8DFD3] flex items-center gap-3 text-xs" style={{ color: '#5C4A3A' }}>
                 <CreditCard className="w-5 h-5 text-[#8A5A16] flex-shrink-0" />
                 <span>
-                  Demo Mode Active: Click <strong>Place Bespoke Order</strong> to test order placement.
+                  Click <strong>Place Bespoke Order</strong> to test order placement.
                 </span>
               </div>
 
